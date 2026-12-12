@@ -10,7 +10,7 @@ The human guide is https://docs.polymorfa.com/migrate/gupshup.
 
 Gupshup: form-encoded `POST https://api.gupshup.io/wa/api/v1/msg` (session messages) and `POST https://api.gupshup.io/wa/api/v1/template/msg` (templates), with an `apikey` header. Fields are `channel`, `source`, `destination`, `src.name` and `message`, where `message` is a JSON string. The response is `{"status":"submitted","messageId":"..."}`; delivery is reported on the callback URL. Gupshup refuses calls made directly from a browser. It is replacing API keys with short-lived Customer App Tokens and stops accepting keys on 31 March 2027; apps linked to a Gupshup partner use a Universal Token.
 
-Polymorfa: Graph API at `https://api.polymorfa.com/graph/whatsapp/v26.0/{phone-number-id}/...` with `Authorization: Bearer <project token or team key>`. Request and error shapes follow Meta's. Client tokens and Test keys are refused on the Graph API; use a client token only on native Messaging API paths from a browser. Native Messaging API paths start with `https://api.polymorfa.com/messaging/{connection}`.
+Polymorfa: Graph API at `/graph/whatsapp/v26.0/{phone-number-id}/...` with `Authorization: Bearer <project token or team key>`. Request and error shapes follow Meta's. Client tokens and Test keys are refused on the Graph API; use a client token only on native Messaging API paths from a browser. Native Messaging API paths start with `/messaging/{connection}`.
 
 Ask the user who owns each WhatsApp Business Account and which Gupshup apps to move before planning. A number registered to Cloud API with Gupshup keeps its registration and two-step verification PIN; the user resolves it with Gupshup first. Polymorfa Cloud API onboarding is a beta that needs team access.
 

@@ -117,7 +117,7 @@ whatsapp-web.js emits events in-process. Replace them with one Polymorfa webhook
 ## 7. Behavior to carry over
 
 - A send to a disconnected Connection fails at once with `connection_not_ready`. Keep an outbox and retry with the same `Idempotency-Key`.
-- Outside Campaigns, a Connection cannot start a chat with someone who never wrote to it.
+- Check whether BanSafe restricts first contact on this Connection. Only while that restriction is enforced does BanSafe block first messages outside Campaigns to people who have never written to the Connection.
 - Both whatsapp-web.js and Polymorfa linked-device Connections are linked devices on the phone. Keep the old client linked only while testing, do not send from both for one conversation, and stop it after the number's traffic has moved.
 - The user's own HTTP wrapper around the client (routes, queues, auth) is replaced by the Polymorfa API and webhooks; do not port it.
 

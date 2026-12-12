@@ -10,7 +10,7 @@ The human guide is https://docs.polymorfa.com/migrate/infobip.
 
 Infobip: `https://{subdomain}.api.infobip.com/whatsapp/1/...` on the account's own base URL, with `Authorization: App <API key>` (Basic and OAuth 2.0 also exist). The sending number goes in the body as `from`; each send carries an optional `messageId`, `callbackData` and `notifyUrl`.
 
-Polymorfa: Graph API at `https://api.polymorfa.com/graph/whatsapp/v26.0/{phone-number-id}/...` with `Authorization: Bearer <project token or team key>`. Request and error shapes follow Meta's. Client tokens and Test keys are refused on the Graph API. Native Messaging API paths start with `https://api.polymorfa.com/messaging/{connection}`.
+Polymorfa: Graph API at `/graph/whatsapp/v26.0/{phone-number-id}/...` with `Authorization: Bearer <project token or team key>`. Request and error shapes follow Meta's. Client tokens and Test keys are refused on the Graph API. Native Messaging API paths start with `/messaging/{connection}`.
 
 Ask the user who owns each WhatsApp Business Account (their own, or one Infobip created for them) before planning the move. A number registered to Cloud API with another provider keeps that provider's registration PIN; the user resolves it with Infobip first. Polymorfa Cloud API onboarding is a beta that needs team access.
 

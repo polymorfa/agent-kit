@@ -1,18 +1,18 @@
 # whatsmeow reference for polymorfa-migrate
 
-Maps the whatsmeow Go library (https://github.com/tulir/whatsmeow, reference at https://pkg.go.dev/go.mau.fi/whatsmeow) to Polymorfa. Checked on 24 November 2026 against whatsmeow's README, Go reference, events package and device store schema, and Polymorfa's documentation. Confirm each Polymorfa operation in the current docs (https://docs.polymorfa.com/llms.txt) before you change code; docs pages are given as content paths, for example `messaging/send` is https://docs.polymorfa.com/messaging/send.
+Maps the whatsmeow library (https://github.com/tulir/whatsmeow, reference at https://pkg.go.dev/go.mau.fi/whatsmeow) to Polymorfa. Checked on 24 November 2026 against whatsmeow's README, package reference, events package and device store schema, and Polymorfa's documentation. Confirm each Polymorfa operation in the current docs (https://docs.polymorfa.com/llms.txt) before you change code; docs pages are given as content paths, for example `messaging/send` is https://docs.polymorfa.com/messaging/send.
 
 Status: `same` (direct equivalent), `more` (equivalent with more), `different` (covered another way; read the note), `gap` (not offered; agree a replacement with the user).
 
 The human guide is https://docs.polymorfa.com/migrate/whatsmeow.
 
-whatsmeow is a library that runs inside the user's Go process. It has no HTTP API, no webhooks and no credentials. Polymorfa is an HTTP API. Polymorfa's linked-device connections run on HyperMeow, an engine built on whatsmeow, so the linked-device behavior is familiar. whatsmeow has no tagged releases; ask the user which commit their go.mod pins.
+whatsmeow is a library that runs inside the user's application. It has no HTTP API, no webhooks and no credentials. Polymorfa is an HTTP API. whatsmeow has no tagged releases; ask the user which commit their go.mod pins.
 
 ## Move the session first
 
 Offer connection import before anything else. It moves a whatsmeow linked device to Polymorfa so the phone stays linked and nobody scans a QR code again. Docs page: `connections/import-connections`.
 
-- Import is in preview. whatsmeow sessions move through an assisted migration; the Console does not accept raw database uploads. The user contacts Polymorfa (https://www.polymorfa.com/contact?subject=Migration).
+- Import is in preview. whatsmeow sessions move through an assisted migration; the Console does not accept raw database uploads. The user contacts Polymorfa (https://www.polymorfa.com/contact?subject=Enterprise).
 - The user reserves a destination Connection through QuickLink (`connections/quicklink`) first.
 - The source must stay offline. Two copies of one linked device compete and WhatsApp can invalidate the connection. The whatsmeow client stays stopped from the snapshot until Polymorfa reports the imported Connection as connected (`status` is `CONNECTED`, or the `connection.connected` event).
 - Snapshot the store once and consistently: the device record (`whatsmeow_device`) and the Signal tables. Leave the original store unchanged until the imported Connection is connected.
@@ -109,7 +109,7 @@ whatsmeow reports call events and can reject a call (`RejectCall`); its README l
 ## Behavior to carry over
 
 - A send to a disconnected Connection fails at once with `connection_not_ready`. Keep an outbox and retry with the same `Idempotency-Key`.
-- Outside Campaigns, a Connection cannot start a chat with someone who never wrote to it.
+- Check whether BanSafe restricts first contact on this Connection. Only while that restriction is enforced does BanSafe block first messages outside Campaigns to people who have never written to the Connection.
 - Messages are JSON content kinds, not `waE2E` protobufs. Replace the builders instead of converting them.
 - Pacing and typing come from Safe Mode project settings (`safety/safe-mode`). Respect `Retry-After` on `429`.
 

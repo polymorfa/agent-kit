@@ -68,7 +68,7 @@ Resolve, snooze, transfer, assign, queues (departments), Kanban stages, internal
 ## Behavior to carry over
 
 - A send to a disconnected Connection fails at once with `connection_not_ready`. Keep an outbox and retry with the same `Idempotency-Key`.
-- Outside Campaigns, a Connection cannot start a chat with someone who never wrote to it.
+- Check whether BanSafe restricts first contact on this Connection. Only while that restriction is enforced does BanSafe block first messages outside Campaigns to people who have never written to the Connection.
 - Whaticket ids (ticket, contact, connection) do not carry over. Polymorfa ids are opaque strings (`messaging/ids`).
 
 ## AI agents

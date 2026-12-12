@@ -6,7 +6,7 @@ Status: `same` (direct equivalent), `more` (equivalent with more), `different` (
 
 The human guide is https://docs.polymorfa.com/migrate/green-api.
 
-Green API calls every method as `{apiUrl}/waInstance{idInstance}/{method}/{apiTokenInstance}`; file uploads use the `mediaUrl` host. Partner methods use `{partnerApiUrl}/partner/{method}/{partnerToken}`. Polymorfa native paths start with `https://api.polymorfa.com/messaging/{connection}` and Platform paths with `https://api.polymorfa.com/platform`. Users, groups and messages are addressed by opaque decimal ids, never by WhatsApp ids.
+Green API calls every method as `{apiUrl}/waInstance{idInstance}/{method}/{apiTokenInstance}`; file uploads use the `mediaUrl` host. Partner methods use `{partnerApiUrl}/partner/{method}/{partnerToken}`. Polymorfa native paths start with `/messaging/{connection}` and Platform paths with `/platform`. Users, groups and messages are addressed by opaque decimal ids, never by WhatsApp ids.
 
 ## 1. Mapping
 
@@ -99,8 +99,8 @@ Group ids are opaque decimals, not `...@g.us`.
 
 | Green API capability | Polymorfa equivalent | Status | Docs page |
 | --- | --- | --- | --- |
-| Hosted MCP server at `mcp.green-api.com`, OAuth with the instance id and token | `https://api.polymorfa.com/mcp`, Streamable HTTP, Bearer credential (team key, project token with the `mcp` scope, or client token with the `mcp` action). 200+ tools. It cannot return QR or pairing codes; use QuickLink. | more | `development/mcp` |
-| Libraries in Python, Go, Java, PHP, Node.js, HTML5, 1C, C++ and gRPC | OpenAPI 3.1 specs for the Messaging, Platform and Graph APIs, and `@polymorfa/sdk` for TypeScript (prerelease under the `dev` tag). Generate a client from the specs for other languages. | different | `get-started/development-environment` |
+| Hosted MCP server at `mcp.green-api.com`, OAuth with the instance id and token | `/mcp`, Streamable HTTP, Bearer credential (team key, project token with the `mcp` scope, or client token with the `mcp` action). 200+ tools. It cannot return QR or pairing codes; use QuickLink. | more | `development/mcp` |
+| Libraries including Python, Java, PHP, Node.js, HTML5, 1C, C++ and gRPC | OpenAPI 3.1 specs for the Messaging, Platform and Graph APIs, and `@polymorfa/sdk` for TypeScript (prerelease under the `dev` tag). Generate a client from the specs for other languages. | different | `get-started/development-environment` |
 | Integrations (Make, n8n, Zapier and others) | Call the REST API from the platform's HTTP step, or connect through MCP. | different | `integrations/overview` |
 | Meta-format webhooks and Graph API | `format:"meta"` webhooks and `/graph/whatsapp/{version}/...` | more | `api/graph/index` |
 
@@ -193,7 +193,7 @@ Gaps (not offered):
 Behaviour differences:
 
 - **Queue on disconnect.** Green API keeps a queued message for up to 24 hours and sends it in order, spaced by `delaySendMessagesMilliseconds`. Polymorfa refuses a send to a disconnected Connection: `503 connection_not_ready` (synchronous) or `message.failed` with `connection_not_connected` (asynchronous, with `Prefer: respond-async`). The migrating app needs its own outbox. Use `Idempotency-Key` (1-hour window) so a retry cannot send twice. Do not retry on `bansafe_send_outcome_unknown`; read the message state first.
-- **First messages to people who never wrote.** Outside Campaigns, a first message to such a contact is refused (`bansafe_cold_blocked`, `403`), and adding that person to a group is refused too. Route outreach through Campaigns (Pro) or message people who wrote first.
+- **First messages to new contacts.** If BanSafe enforces a first-contact restriction on the Connection, sends to people who have never written to it are blocked outside Campaigns (`bansafe_cold_blocked`). The same restriction can block adding that person to a group, even if they are a saved contact. Campaigns cannot add group members. Check the restriction before proposing a change to outreach.
 - **Pacing is enforced.** Warm-up allowance (`bansafe_daily_allowance_reached`, `429`), throttle (`bansafe_throttled`, `429`, `Retry-After`) and the WhatsApp new-chat cap (`new_chat_limit_reached`, `429`). Respect `Retry-After`.
 - **Delays.** `delaySendMessagesMilliseconds` (500 to 600000 ms) and `autoTyping` (0 to 10) map to project Safe Mode (`pacing`, `typing`, `presence`, `reads`), all off by default, Standard or Pro only, owner or admin to change. Contacts see presence, typing and read receipts, which cannot be undone.
 - **Media.** Green API returns file links through webhooks and `downloadFile`, and says storage is limited by WhatsApp. Polymorfa keeps no attachment files. Download on webhook receipt with `GET /messaging/media/{id}`, or save to your own bucket with `POST /messaging/media/{id}/download-and-save`.

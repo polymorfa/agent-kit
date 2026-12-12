@@ -14,7 +14,7 @@ Rasayel is a team inbox for WhatsApp sales teams with a public GraphQL API. Its 
 
 Rasayel: GraphQL. API keys come from Rasayel's API management page and go in the `Authorization` header. A key is read-only (queries) or read-write (queries and mutations). Lists use cursor pagination with `PageInfo` and `endCursor`. Limits on the GraphQL API are a leaky bucket of 1,000 complexity points a minute per app on Start (the pricing page lists 1,500 on Grow and 2,000 on Enterprise); most queries cost 0 or 1 point and mutations usually 10 or 20. A response carries `extensions` with `currentlyAvailable`, `restoreRate` and `maximumAvailable`, and an exceeded limit returns an error with `retryAfter`. The pricing page lists a REST API at 100 requests a minute on Start. Rasayel's developer docs describe only the GraphQL API.
 
-Polymorfa: Graph API at `https://api.polymorfa.com/graph/whatsapp/v26.0/{phone-number-id}/...` with `Authorization: Bearer <project token or team key>`. Request and error shapes follow Meta's. Client tokens and Test keys are refused on the Graph API. Native Messaging API paths start with `https://api.polymorfa.com/messaging/{connection}`. Every limited response carries `X-RateLimit-*` headers, and a `429` carries `Retry-After`.
+Polymorfa: Graph API at `/graph/whatsapp/v26.0/{phone-number-id}/...` with `Authorization: Bearer <project token or team key>`. Request and error shapes follow Meta's. Client tokens and Test keys are refused on the Graph API. Native Messaging API paths start with `/messaging/{connection}`. Every limited response carries `X-RateLimit-*` headers, and a `429` carries `Retry-After`.
 
 Ask the user who owns each WhatsApp Business Account before planning the move, and whether Rasayel registered the number. A number registered to Cloud API with another provider keeps that provider's registration PIN; the user resolves it with Rasayel first. Polymorfa Cloud API onboarding is a beta that needs team access.
 
@@ -72,7 +72,7 @@ Polymorfa: create a webhook with `format: "meta"` to receive Meta's `object/entr
 - Rasayel ids do not carry over: `conversationId`, `channelId` and `messageTemplateId` are Rasayel integers, and message ids are Rasayel strings. Keep the phone number IDs and WhatsApp Business Account IDs Meta assigned, and look up the rest again.
 - Rasayel documents no webhook signature. Add a Polymorfa signature check on the raw body and ignore a repeated event id, because delivery is at least once.
 - Remove client-side budgeting of Rasayel complexity points. Respect `Retry-After` on a Polymorfa `429` instead.
-- Cloud API Connections follow Meta's 24-hour window and template rules. Outside Campaigns, a linked-device Connection cannot start a chat with someone who never wrote to it.
+- Cloud API Connections follow Meta's 24-hour window and template rules. Check whether BanSafe restricts first contact on this Connection. Only while that restriction is enforced does BanSafe block first messages outside Campaigns to people who have never written to the Connection.
 - Polymorfa keeps no media file. Download received media when the event arrives, and upload outgoing media again.
 - Rasayel prices seats, with extra numbers at $20 a month. Polymorfa bills a linked-device Connection for the days it is online, with no seats.
 

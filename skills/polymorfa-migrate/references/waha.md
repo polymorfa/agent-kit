@@ -12,7 +12,7 @@ WAHA is self-hosted software the user runs in Docker, with four active engines (
 
 | WAHA | Polymorfa | Status | Docs page |
 | --- | --- | --- | --- |
-| `https://<host>/api/...` with `X-Api-Key` (admin key or session key) | `https://api.polymorfa.com/messaging/{connection}/...` with `Authorization: Bearer <API key>` and selected scopes | more | `development/api-keys` |
+| `https://<host>/api/...` with `X-Api-Key` (admin key or session key) | `/messaging/{connection}/...` with `Authorization: Bearer <API key>` and selected scopes | more | `development/api-keys` |
 | `session` in the body or path | `{connection}` in the path | different | `messaging/send` |
 | Session key or `?x-api-key=` for a browser | Short-lived client token scoped to one Connection | more | `development/client-tokens` |
 | `chatId` `15550001111@c.us`, `@lid`, `@g.us`, `@newsletter` | `conversation.phoneNumber` with a plus sign for a first send; opaque ids afterwards | different | `messaging/ids` |
@@ -88,7 +88,7 @@ WAHA reports incoming calls and can reject them (`POST /api/{session}/calls/reje
 ## Behavior to carry over
 
 - A send to a disconnected Connection fails at once with `connection_not_ready`. Keep an outbox and retry with the same `Idempotency-Key`.
-- Outside Campaigns, a Connection cannot start a chat with someone who never wrote to it.
+- Check whether BanSafe restricts first contact on this Connection. Only while that restriction is enforced does BanSafe block first messages outside Campaigns to people who have never written to the Connection.
 - WAHA ids do not carry over. Polymorfa ids are opaque strings (`messaging/ids`).
 - Stop the WAHA session for a number once it moves.
 

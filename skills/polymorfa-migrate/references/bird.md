@@ -10,7 +10,7 @@ The human guide is https://docs.polymorfa.com/migrate/bird.
 
 Bird: `https://us1.platform.bird.com/v1/whatsapp/...` or `https://eu1.platform.bird.com/v1/whatsapp/...`, the region set by the key (`bk_us1_...`, `bk_eu1_...`). `Authorization: Bearer <workspace API key>`. Key permissions are scope and level pairs such as `whatsapp` (send) and `whatsapp_management` (templates, settings, numbers). A key belongs to one workspace. Billing operations cannot be granted to a workspace key.
 
-Polymorfa: Graph API at `https://api.polymorfa.com/graph/whatsapp/v26.0/{phone-number-id}/...` with `Authorization: Bearer <project token or team key>`. Request and error shapes follow Meta's. Client tokens and Test keys are refused on the Graph API. Native Messaging API paths start with `https://api.polymorfa.com/messaging/{connection}`.
+Polymorfa: Graph API at `/graph/whatsapp/v26.0/{phone-number-id}/...` with `Authorization: Bearer <project token or team key>`. Request and error shapes follow Meta's. Client tokens and Test keys are refused on the Graph API. Native Messaging API paths start with `/messaging/{connection}`.
 
 Ask the user who owns each WhatsApp Business Account before planning the move. Bird connects a number only from its dashboard or CLI, so the user may hold the Meta login. A number registered to Cloud API with another provider keeps that provider's registration PIN; the user resolves it with Bird first. Polymorfa Cloud API onboarding is a beta that needs team access.
 
@@ -81,7 +81,7 @@ Polymorfa: create a webhook with `format: "meta"` to receive Meta's `object/entr
 - Replace the Bird signature check (id, timestamp and body, base64) with Polymorfa's raw-body check. Drop the timestamp tolerance logic unless the user wants to keep their own.
 - Add an `Idempotency-Key` header to Messaging API sends; Polymorfa keeps it for 1 hour, Bird for 3. The Graph API follows Meta's shape.
 - Bird bills its own fee per outbound message from a prepaid wallet and may end a send as `rejected` with `insufficient_balance` or `price_not_found`. Polymorfa has no per-message fee on linked-device Connections, and Meta bills the user's WhatsApp Business Account directly for Cloud API messages. Find code that reads `cost`, 402 wallet errors or the `rejected` status.
-- Bird refuses a free-form send outside the 24-hour window with a 422. Cloud API Connections follow Meta's window and template rules. Outside Campaigns, a linked-device Connection cannot start a chat with someone who never wrote to it.
+- Bird refuses a free-form send outside the 24-hour window with a 422. Cloud API Connections follow Meta's window and template rules. Check whether BanSafe restricts first contact on this Connection. Only while that restriction is enforced does BanSafe block first messages outside Campaigns to people who have never written to the Connection.
 - Bird ids (`wam_`, `waf_`, `wag_`, `ws_`, template slugs, BSUIDs) do not carry over. Keep the phone number IDs and WhatsApp Business Account IDs Meta assigned, and look up the rest again.
 - Download received media when the event arrives; upload outgoing media again.
 

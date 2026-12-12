@@ -132,7 +132,7 @@ Behaviour differences:
 
 - **Flows are not readable.** The BotConversa API cannot read or export flows. Ask the human to describe or export each flow, and agree which to rebuild as code, which as campaigns or reply flows (access required), and which to leave.
 - **No queue on disconnect.** Polymorfa refuses a send to a disconnected Connection with `503 connection_not_ready` or a `message.failed` event. Keep an outbox, and retry with the same `Idempotency-Key` (1-hour window).
-- **First messages to people who never wrote.** Outside Campaigns, a first message to such a contact is refused. Route outreach through Campaigns (Pro) or message people who wrote first.
+- **First messages to new contacts.** If BanSafe enforces a first-contact restriction on the Connection, sends to people who have never written to it are blocked outside Campaigns (`bansafe_cold_blocked`). Check the restriction before proposing a change to outreach.
 - **Pacing is enforced.** Warm-up allowance, throttle and the WhatsApp new-chat cap return `429`. Respect `Retry-After`.
 - **24-hour window.** BotConversa answers success to a free-text send outside the window and delivers nothing. Polymorfa's Cloud API Connections fail with `conversation_window_closed`; send a template.
 - **One integration per official-API number.** BotConversa allows one integration on such a number, so it cannot run on both platforms at once. A QR-connected number can, while the phone has a free linked-device slot.

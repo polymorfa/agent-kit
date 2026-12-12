@@ -10,7 +10,7 @@ The human guide is https://docs.polymorfa.com/migrate/vonage.
 
 Vonage: `POST https://api.nexmo.com/v1/messages` with `to`, `from`, `channel: "whatsapp"` and `message_type`. Phone numbers carry no leading `+` or `00`. The credential is an application JWT in `Authorization: Bearer` (RS256), or basic authentication with an API key and secret. A WhatsApp number is an external account linked to an application. Vonage's sandbox uses `https://messages-sandbox.nexmo.com/v1/messages`.
 
-Polymorfa: Graph API at `https://api.polymorfa.com/graph/whatsapp/v26.0/{phone-number-id}/...` with `Authorization: Bearer <project token or team key>`. Request and error shapes follow Meta's. Client tokens and Test keys are refused on the Graph API. Native Messaging API paths start with `https://api.polymorfa.com/messaging/{connection}`.
+Polymorfa: Graph API at `/graph/whatsapp/v26.0/{phone-number-id}/...` with `Authorization: Bearer <project token or team key>`. Request and error shapes follow Meta's. Client tokens and Test keys are refused on the Graph API. Native Messaging API paths start with `/messaging/{connection}`.
 
 Ask the user who owns each WhatsApp Business Account before planning the move. A number registered to Cloud API with Vonage keeps Vonage's registration PIN; the user resolves it with Vonage first. Polymorfa Cloud API onboarding is a beta that needs team access.
 

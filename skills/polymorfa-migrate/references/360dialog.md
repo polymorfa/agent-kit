@@ -10,7 +10,7 @@ The human guide is https://docs.polymorfa.com/migrate/360dialog.
 
 360dialog: `https://waba-v2.360dialog.io/<path>`, for example `POST /messages`, `POST /media`, `GET /{media-id}`, `POST /marketing_messages`. The `D360-API-KEY` header carries a key that belongs to one phone number, so the path never names the number. The sandbox is `https://waba-sandbox.360dialog.io`: 25 messages, to the sender's own number only. Partner integrations use a separate Partner API with its own key.
 
-Polymorfa: Graph API at `https://api.polymorfa.com/graph/whatsapp/v26.0/{phone-number-id}/...` with `Authorization: Bearer <project token or team key>`. Request and error shapes follow Meta's. Client tokens and Test keys are refused on the Graph API. The phone number ID is part of the path, so look it up for each 360dialog key. Native Messaging API paths start with `https://api.polymorfa.com/messaging/{connection}`.
+Polymorfa: Graph API at `/graph/whatsapp/v26.0/{phone-number-id}/...` with `Authorization: Bearer <project token or team key>`. Request and error shapes follow Meta's. Client tokens and Test keys are refused on the Graph API. The phone number ID is part of the path, so look it up for each 360dialog key. Native Messaging API paths start with `/messaging/{connection}`.
 
 Ask who owns each WhatsApp Business Account before planning the move. A number registered to Cloud API with another provider keeps that provider's registration PIN; the user resolves it with 360dialog first. Polymorfa Cloud API onboarding is a beta that needs team access. Cancelling a 360dialog subscription does not release the number, and templates stay in 360dialog's messaging account.
 

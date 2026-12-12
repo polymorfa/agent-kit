@@ -14,7 +14,7 @@ Sent is one API for SMS, MMS, RCS and WhatsApp. Its WhatsApp route runs on the c
 
 | Sent | Polymorfa | Status | Docs page |
 | --- | --- | --- | --- |
-| `https://api.sent.dm/v3/...`, `x-api-key` header or `Authorization: Bearer <key>` | `https://api.polymorfa.com/graph/whatsapp/v26.0/...` or `/messaging/{connection}/...`, `Authorization: Bearer <credential>`. Create keys in the Console | different | `api/authentication` |
+| `https://api.sent.dm/v3/...`, `x-api-key` header or `Authorization: Bearer <key>` | `/graph/whatsapp/v26.0/...` or `/messaging/{connection}/...`, `Authorization: Bearer <credential>`. Create keys in the Console | different | `api/authentication` |
 | Organization key with the `x-profile-id` header to act for a sender profile | A project or team key and the Connection of each customer; Customers hold the pairing link and monthly cap | different | `customers/index` |
 | `+15551234567` style phone numbers in `to` | Graph `to`: digits without a plus sign. Messaging API `conversation.phoneNumber`: E.164 with a plus sign. Keep the returned `conversation.id` | different | `messaging/ids` |
 | Message, contact and template ids from Sent | Opaque string ids. None carry over; look them up again | different | `messaging/ids` |
@@ -104,7 +104,7 @@ Dedupe on the envelope `id`. Delivery is at least once and unordered. See `devel
 9. **Idempotency.** Sent keeps a key for 24 hours and Polymorfa for 1 hour. Retry within the hour with the same `Idempotency-Key`, or keep your own record for a longer window.
 10. **Phone formats.** Graph `to` has no plus sign; the Messaging API takes E.164. Normalise once at the adapter.
 11. **Media.** Download media when the event arrives. Polymorfa keeps no copy of received attachments.
-12. **Linked-device limits.** Outside Campaigns a linked-device Connection cannot start a chat with someone who never wrote to it (`bansafe_cold_blocked`), and sends are paced. Sent's official-route sends are not subject to this. Tell the user before moving outreach.
+12. **Linked-device limits.** Sends are paced. When BanSafe enforces a first-contact restriction on the linked-device Connection, it blocks first messages outside Campaigns to people who have never written to it (`bansafe_cold_blocked`). Sent's official-route sends are not subject to this. Tell the user before moving outreach.
 13. **Disconnected Connections.** A send to a disconnected Connection fails with `503 connection_not_ready`. Keep your own outbox and retry with the same `Idempotency-Key`.
 14. **Billing.** Sent charges $0.015 for each person messaged in a calendar month plus message costs at destination rates. Polymorfa charges linked-device Connections per online day by tier; on Meta Cloud API Connections Meta bills the business's WABA directly. See `billing/connection-tiers`.
 15. **Async completion.** Restart and logout return `202` plus an operation id. Wait for `connection.status` before the next step.
