@@ -4,7 +4,7 @@ Maps 1MSG (https://1msg.io/docs/reference/whatsapp) to Polymorfa. Checked on 24 
 
 Status: `same` (direct equivalent), `more` (equivalent with more), `different` (covered another way; read the note), `gap` (not offered; agree a replacement with the user).
 
-The human guide is https://docs.polymorfa.com/migrate/one-msg.
+The human guide is https://docs.polymorfa.com/migrate/1msg.
 
 ## Requests and credentials
 
