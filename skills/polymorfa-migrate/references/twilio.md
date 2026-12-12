@@ -14,7 +14,7 @@ Twilio sends WhatsApp messages from official senders on a WhatsApp Business Acco
 
 | Twilio | Polymorfa | Status | Docs page |
 | --- | --- | --- | --- |
-| `https://api.twilio.com/2010-04-01/Accounts/{AccountSid}/...`, Basic authentication with the Account SID and auth token (or an API key) | `https://api.polymorfa.com/graph/whatsapp/v26.0/...` or `/messaging/{connection}/...`, `Authorization: Bearer <credential>`. Create keys in the Console | different | `api/authentication` |
+| `https://api.twilio.com/2010-04-01/Accounts/{AccountSid}/...`, Basic authentication with the Account SID and auth token (or an API key) | `/graph/whatsapp/v26.0/...` or `/messaging/{connection}/...`, `Authorization: Bearer <credential>`. Create keys in the Console | different | `api/authentication` |
 | Form-encoded requests and webhooks (`application/x-www-form-urlencoded`) | JSON requests and webhooks | different | `api/overview` |
 | `whatsapp:+15551234567` in `To` and `From` | Graph `to`: digits without a plus sign. Messaging API `conversation.phoneNumber`: E.164 with a plus sign. Keep the returned `conversation.id` | different | `messaging/ids` |
 | SIDs: `SM...` and `MM...` messages, `MG...` Messaging Services, `HX...` content templates, `AC...` accounts | Opaque string ids. None carry over; look them up again | different | `messaging/ids` |
@@ -105,7 +105,7 @@ Dedupe on the envelope `id`. Delivery is at least once and unordered. See `devel
 5. **Status states.** Polymorfa has no `queued` or `sending`. Treat a successful send response as accepted and read `message.ack`.
 6. **Phone formats.** Strip `whatsapp:` and normalise once at the adapter. Graph `to` has no plus sign; the Messaging API takes E.164.
 7. **Media.** Download media when the event arrives. Twilio media URLs are not Polymorfa media references.
-8. **Linked-device limits.** Outside Campaigns a linked-device Connection cannot start a chat with someone who never wrote to it (`bansafe_cold_blocked`), and sends are paced. Twilio senders on the official route are not subject to this. Tell the user before moving outreach.
+8. **Linked-device limits.** Sends are paced. When BanSafe enforces a first-contact restriction on the linked-device Connection, it blocks first messages outside Campaigns to people who have never written to it (`bansafe_cold_blocked`). Twilio senders on the official route are not subject to this. Tell the user before moving outreach.
 9. **Disconnected Connections.** A send to a disconnected Connection fails with `503 connection_not_ready`. Keep your own outbox and retry with the same `Idempotency-Key`.
 10. **Billing.** Twilio charges $0.005 per message plus Meta's fees. Polymorfa charges linked-device Connections per online day by tier; on Meta Cloud API Connections Meta bills the business's WABA directly. See `billing/connection-tiers`.
 11. **Async completion.** Restart and logout return `202` plus an operation id. Wait for `connection.status` before the next step.

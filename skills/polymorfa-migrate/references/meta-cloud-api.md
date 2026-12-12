@@ -10,7 +10,7 @@ The human guide is https://docs.polymorfa.com/migrate/meta-cloud-api.
 
 Meta: `https://graph.facebook.com/{version}/{phone-number-id}/...` and `/{waba-id}/...` with a system user access token. Meta bills the user's WhatsApp Business Account (WABA) per delivered message, by category and the recipient's country.
 
-Polymorfa: Graph API at `https://api.polymorfa.com/graph/whatsapp/v26.0/{phone-number-id}/...` with `Authorization: Bearer <project token or team key>`. Request and error shapes follow Meta's. Client tokens and Test keys are refused on the Graph API. Keep the phone number IDs and WABA IDs Meta assigned; nothing about the WABA, the number or its templates moves. Native Messaging API paths start with `https://api.polymorfa.com/messaging/{connection}`.
+Polymorfa: Graph API at `/graph/whatsapp/v26.0/{phone-number-id}/...` with `Authorization: Bearer <project token or team key>`. Request and error shapes follow Meta's. Client tokens and Test keys are refused on the Graph API. Keep the phone number IDs and WABA IDs Meta assigned; nothing about the WABA, the number or its templates moves. Native Messaging API paths start with `/messaging/{connection}`.
 
 Ask who manages the Meta assets and the registration PIN of each number before planning the move. Polymorfa Cloud API onboarding is a beta that needs team access. A number already registered to Cloud API keeps its PIN; Polymorfa stops before it replaces a PIN it does not hold. Meta keeps billing messages and calls to the user's WABA, and Polymorfa does not remove those charges.
 

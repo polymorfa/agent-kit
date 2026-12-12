@@ -10,7 +10,7 @@ TimelinesAI is a shared inbox with CRM sync, and its Public API sits on top of t
 
 ## 1. Mapping
 
-Base URL on TimelinesAI: `https://app.timelines.ai/integrations/api`. Polymorfa Messaging API: `https://api.polymorfa.com/messaging/{connection}`; Platform API: `https://api.polymorfa.com/platform`.
+Base URL on TimelinesAI: `https://app.timelines.ai/integrations/api`. Polymorfa Messaging API: `/messaging/{connection}`; Platform API: `/platform`.
 
 ### 1.1 Accounts and pairing
 
@@ -158,7 +158,7 @@ Gaps (not offered):
 Behaviour differences:
 
 - **No queue on disconnect.** A send to a disconnected Connection is refused: `503 connection_not_ready` (sync) or `message.failed`. Keep an outbox and retry with the same `Idempotency-Key` (1-hour window) when the Connection reports `CONNECTED`.
-- **First messages to people who never wrote.** TimelinesAI sends to any phone number. Outside Campaigns, Polymorfa refuses a first message to such a contact (`bansafe_cold_blocked`, `403`). Route outreach through Campaigns (Pro) or message people who wrote first.
+- **First messages to new contacts.** If BanSafe enforces a first-contact restriction on the Connection, sends to people who have never written to it are blocked outside Campaigns (`bansafe_cold_blocked`). Check the restriction before proposing a change to outreach.
 - **Pacing.** The fixed ~2 second delay is gone. Polymorfa enforces warm-up and throttles (`bansafe_daily_allowance_reached`, `bansafe_throttled`, both `429` with `Retry-After`) and WhatsApp's new-chat cap (`new_chat_limit_reached`). Respect `Retry-After`. Safe Mode (`pacing`, `typing`, `presence`, `reads`) is off by default and needs Standard or Pro.
 - **Media.** Polymorfa keeps no attachment files. Download a received file from its message, or save it to your own storage with `POST /messaging/media/{id}/download-and-save`.
 - **Ids.** Everything is an opaque decimal string. Do not parse or cast it.

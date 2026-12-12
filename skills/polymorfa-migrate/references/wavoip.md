@@ -12,7 +12,7 @@ Wavoip carries WhatsApp calls only. It documents no message sending. If the proj
 
 Wavoip: a JWT from `POST /v2/auth/login` (email and password) authorizes the REST API under `/v2`. The JavaScript library takes device tokens: `new Wavoip({ tokens: [...] })`. A device token is a UUID shown on the device page. A sign-up token does not expire and there is no refresh flow. The REST docs list no API key.
 
-Polymorfa: `Authorization: Bearer <project token or team key>` with scopes such as `connections:manage`. Browsers use a short-lived client token bound to one Connection, with the `voip_place`, `voip_answer` and `voip_signal` actions allowed in the Connection's client rules. Client tokens act as `client:<ephemeralId>`, server credentials as `server:<participant>`. Native paths start with `https://api.polymorfa.com/messaging/{connection}` or `https://api.polymorfa.com/platform`.
+Polymorfa: `Authorization: Bearer <project token or team key>` with scopes such as `connections:manage`. Browsers use a short-lived client token bound to one Connection, with the `voip_place`, `voip_answer` and `voip_signal` actions allowed in the Connection's client rules. Client tokens act as `client:<ephemeralId>`, server credentials as `server:<participant>`. Native paths start with `/messaging/{connection}` or `/platform`.
 
 ## Mapping
 

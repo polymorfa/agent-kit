@@ -12,7 +12,7 @@ Baileys is an open-source (MIT) TypeScript library, `@whiskeysockets/baileys`. I
 
 Baileys: no network credential. `makeWASocket({ auth: state })` holds the session in the process, and `creds.update` must be saved or messages fail to send or decrypt.
 
-Polymorfa: `Authorization: Bearer <project token or team key>` with scopes such as `messages:write` and `connections:manage`. Browsers use a short-lived client token bound to one Connection. Native paths start with `https://api.polymorfa.com/messaging/{connection}` or `https://api.polymorfa.com/platform`. The Connection id is not a secret.
+Polymorfa: `Authorization: Bearer <project token or team key>` with scopes such as `messages:write` and `connections:manage`. Browsers use a short-lived client token bound to one Connection. Native paths start with `/messaging/{connection}` or `/platform`. The Connection id is not a secret.
 
 ## Moving the session (import)
 
@@ -85,7 +85,7 @@ Baileys has no webhooks. Events are in-process callbacks, so a crash loses what 
 ## Differences to agree with the user
 
 - Baileys JIDs (`@s.whatsapp.net`, `@lid`, `@g.us`, `@newsletter`) and message keys do not carry over. Polymorfa ids are opaque strings. After the Connection is up, list groups and contacts again and store the new ids. See `messaging/ids`.
-- Outside Campaigns, a Connection cannot start a chat with someone who never wrote to it. Find outbound-first sends and agree a replacement, or move them to a campaign.
+- Check whether BanSafe restricts first contact on this Connection. Only while that restriction is enforced does BanSafe block first messages outside Campaigns to people who have never written to the Connection.
 - Polymorfa does not queue sends while a Connection is disconnected: it refuses with `connection_not_ready`. Keep an outbox and retry with the same `Idempotency-Key`.
 - Add an `Idempotency-Key` header to every send.
 - Polymorfa enforces warm-up and throughput limits. Respect `Retry-After` on a `429`.

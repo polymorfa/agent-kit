@@ -12,7 +12,7 @@ Evolution API is self-hosted software the user runs. Polymorfa is operated. Ask 
 
 | Evolution API | Polymorfa | Status | Docs page |
 | --- | --- | --- | --- |
-| `{EVOLUTION_URL}/{group}/{method}/{instanceName}` with an `apikey` header (global key or instance key) | `https://api.polymorfa.com/messaging/{connection}/...` with `Authorization: Bearer <API key>`; short-lived client tokens for browsers | more | `development/api-keys`, `development/client-tokens` |
+| `{EVOLUTION_URL}/{group}/{method}/{instanceName}` with an `apikey` header (global key or instance key) | `/messaging/{connection}/...` with `Authorization: Bearer <API key>`; short-lived client tokens for browsers | more | `development/api-keys`, `development/client-tokens` |
 | `number` as digits or a JID | `conversation.phoneNumber` in E.164 with a plus sign, such as `+5511999990000` | different | `messaging/send` |
 | Message `key` (`id`, `remoteJid`) in the response | `id` (Polymorfa message id) and `whatsapp_ids` | different | `messaging/ids` |
 
@@ -114,7 +114,7 @@ Chatwoot, Typebot, OpenAI, Dify, Flowise, EvoAI and Evolution Bot integrations, 
 ## Behavior to carry over
 
 - A send to a disconnected Connection fails at once with `connection_not_ready`. Keep an outbox and retry with the same `Idempotency-Key`.
-- Outside Campaigns, a Connection cannot start a chat with someone who never wrote to it.
+- Check whether BanSafe restricts first contact on this Connection. Only while that restriction is enforced does BanSafe block first messages outside Campaigns to people who have never written to the Connection.
 - Evolution API identifiers (instance names, JIDs, message keys) do not carry over. Polymorfa ids are opaque strings (`messaging/ids`).
 - Never run an Evolution instance and the imported Polymorfa Connection at the same time.
 

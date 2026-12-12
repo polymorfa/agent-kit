@@ -14,7 +14,7 @@ ZapLigue is a web app that places WhatsApp voice calls in bulk from the customer
 
 | ZapLigue | Polymorfa | Status | Docs page |
 | --- | --- | --- | --- |
-| Base URL `https://api.zapligue.com`, routes under `/v1` | `https://api.polymorfa.com`: `/platform/...` for connections and call records, `/messaging/...` for calls and sends | different | `api/overview` |
+| Base URL `https://api.zapligue.com`, routes under `/v1` | Polymorfa API paths include `/platform/...` for connections and call records, `/messaging/...` for calls and sends | different | `api/overview` |
 | `x-api-key: ura_...` header, shown once at creation. The QR stream also accepts `?api_key=` | `Authorization: Bearer <API key>`. Calls need `connections:manage`; call records need `connections:read` | different | `development/api-keys` |
 | Responses `{success, data}` or `{success: false, message}` | Success bodies carry `data`; errors carry `error.type`, `error.code` and `error.request_id`. Match on `error.code` | different | `api/errors` |
 | Phones as digits with country code, no plus sign (`5511999990000`) | E.164 with a plus sign (`+5511999990000`) in `to` and `conversation.phoneNumber`. Do not strip or re-add the plus by hand: normalise once at the adapter | different | `calls/server` |

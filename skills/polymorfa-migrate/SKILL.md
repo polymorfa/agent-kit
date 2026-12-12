@@ -26,7 +26,7 @@ Tell the user what you found and ask what to move now: one feature, one number, 
 
 ## 3. Map each item
 
-Use the provider reference to map each inventory line to a Polymorfa operation, event or setting. Confirm each mapping against the current Polymorfa documentation through the documentation MCP or the [agent index](https://docs.polymorfa.com/llms.txt). Do not invent endpoints, fields, event names or SDK methods. When the reference marks a row as a gap or a behaviour difference, tell the user and agree how to handle it.
+Use the provider reference to map each inventory line to a Polymorfa operation, event or setting. Confirm each mapping against the current Polymorfa documentation through the documentation MCP or the [agent index](https://docs.polymorfa.com/llms.txt). Resolve relative API paths against the server URL in the current [OpenAPI description](https://docs.polymorfa.com/openapi.json). Do not invent endpoints, fields, event names or SDK methods. When the reference marks a row as a gap or a behaviour difference, tell the user and agree how to handle it.
 
 ## 4. Move in a reversible order
 

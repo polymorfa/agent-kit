@@ -10,7 +10,7 @@ The human guide is https://docs.polymorfa.com/migrate/one-msg.
 
 1MSG: `https://api.1msg.io/{channelId}/<method>`. The channel token goes in the JSON body (`token`), the query string (`?token=`) or an `Authorization: Bearer` header; 1MSG reads them in that order.
 
-Polymorfa: Graph API at `https://api.polymorfa.com/graph/whatsapp/v26.0/{phone-number-id}/...` with `Authorization: Bearer <project token or team key>`. Request and error shapes follow Meta's. Client tokens and Test keys are refused on the Graph API. Native Messaging API paths start with `https://api.polymorfa.com/messaging/{connection}`.
+Polymorfa: Graph API at `/graph/whatsapp/v26.0/{phone-number-id}/...` with `Authorization: Bearer <project token or team key>`. Request and error shapes follow Meta's. Client tokens and Test keys are refused on the Graph API. Native Messaging API paths start with `/messaging/{connection}`.
 
 Ask the user who owns each WhatsApp Business Account (their own, or one bought through 1MSG) before planning the move. A number registered to Cloud API with another provider keeps that provider's registration PIN; the user resolves it with 1MSG first. Polymorfa Cloud API onboarding is a beta that needs team access.
 
