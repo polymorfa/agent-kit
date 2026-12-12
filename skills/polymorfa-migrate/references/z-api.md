@@ -94,7 +94,7 @@ Group IDs are opaque decimals, not `...-group` or `@g.us`  pattern `^[1-9][0-9]{
 | Z-API capability and endpoint | Polymorfa equivalent | Status | Docs page |
 | --- | --- | --- | --- |
 | `GET /groups` (paged) | `GET /messaging/{connection}/groups` | same | `messaging/contacts-and-groups` |
-| `POST /create-group` | `POST /messaging/{connection}/groups` `{name, participants:[user id] (1-256)}`. Number-only participants not accepted: resolve to a user ID first (`/contacts/check`, `/identities/resolve`). BanSafe can refuse (`bansafe_cold_blocked` applies to adding a non-contact). | same | `messaging/contacts-and-groups` |
+| `POST /create-group` | `POST /messaging/{connection}/groups` `{name, participants:[user id] (1-256)}`. Number-only participants not accepted: resolve to a user ID first (`/contacts/check`, `/identities/resolve`). BanSafe can refuse (`bansafe_cold_blocked` can apply when adding someone who has never written to the Connection). | same | `messaging/contacts-and-groups` |
 | `/update-group-name`, `/update-group-description` | `PUT.../groups/{id}/subject`, `PUT.../groups/{id}/description` | same | same |
 | `/update-group-photo` | `PUT.../groups/{id}/picture` | same | same |
 | `/add-participant`, `/remove-participant` | `POST.../groups/{id}/participants/add`, `.../participants/remove` | same | same |
@@ -461,7 +461,7 @@ Gaps (not offered or not found):
 Behaviour differences:
 
 - **Queue on disconnect.** Z-API queues up to 1,000 sends while the phone is offline and flushes on reconnect. Polymorfa refuses: `503 connection_not_ready` (sync) or `message.failed` `connection_not_connected`. The migrating app needs its own outbox. Use `Idempotency-Key` (1-hour window) so a retry cannot double-send. Do not retry on `bansafe_send_outcome_unknown` or `result_unknown`; read message events first.
-- **First messages to new contacts.** If BanSafe enforces a first-contact restriction on the Connection, sends to people who have never written to it are blocked outside Campaigns (`bansafe_cold_blocked`). Check the restriction before proposing a change to outreach.
+- **First messages to new contacts.** If BanSafe enforces a first-contact restriction on the Connection, sends to people who have never written to it are blocked outside Campaigns (`bansafe_cold_blocked`). The same restriction can block adding that person to a group, even if they are a saved contact. Campaigns cannot add group members. Check the restriction before proposing a change to outreach.
 - **Pacing is enforced, not advised.** Warm-up allowance (`bansafe_daily_allowance_reached`, `429`), throttle (`bansafe_throttled`, `429`, `Retry-After`), WhatsApp new-chat cap (`new_chat_limit_reached`, `429`). Z-API's "no limit" has no equivalent. Respect `Retry-After`.
 - **Delays.** `delayMessage` and `delayTyping` per request are gone. Map them to project Safe Mode (`pacing`, `typing`, `presence`, `reads`), all off by default, Standard or Pro only, owner or admin to change. Contacts see presence, typing and read receipts, which cannot be undone.
 - **Buttons.** Z-API needs a panel terms acceptance and mixes types poorly. Polymorfa linked-device buttons allow up to 10 controls and 3 CTAs; copy and catalog controls cannot mix with replies. Cloud API direct sends allow 1 to 3 replies only; richer buttons need an approved template. Capture replies as `button_reply` / `list_reply` / `native_flow_response` and key on `replyChoice.id`. Client rendering differs between Web and phones.
